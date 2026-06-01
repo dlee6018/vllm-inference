@@ -1,0 +1,43 @@
+services:
+  triton_server:
+    image: nvcr.io/nvidia/tritonserver:25.01-vllm-python-py3
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+      - "8002:8002"
+    volumes:
+      - ./triton_model_repo:/models
+    command: tritonserver --model-repository=/models --log-verbose=1
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+      - MODEL_ID=${MODEL_ID:-google/gemma-3-12b-it}
+      - GPU_MEMORY_UTIL=${GPU_MEMORY_UTIL:-0.85}
+      - MAX_MODEL_LEN=${MAX_MODEL_LEN:-8192}
+      - MAX_NUM_SEQS=${MAX_NUM_SEQS:-256}
+      - VLLM_ENABLE_CHUNKED_PREFILL=${VLLM_ENABLE_CHUNKED_PREFILL:-false}
+      - VLLM_MAX_NUM_BATCHED_TOKENS=${VLLM_MAX_NUM_BATCHED_TOKENS:-}
+      - VLLM_ENABLE_PREFIX_CACHING=${VLLM_ENABLE_PREFIX_CACHING:-false}
+      - REQUEST_TIMEOUT_S=${REQUEST_TIMEOUT_S:-300}
+      - HUGGING_FACE_HUB_TOKEN=${HUGGING_FACE_HUB_TOKEN:-}
+    shm_size: "16gb"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      stack: 67108864
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/v2/health/ready"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 300s
+    restart: unless-stopped

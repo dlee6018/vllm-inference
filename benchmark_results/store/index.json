@@ -1,0 +1,122 @@
+[
+  {
+    "run_id": "baseline_1780261608",
+    "experiment_name": "baseline",
+    "efficiency_score": 0.0,
+    "ts": 1780261608,
+    "config_summary": {
+      "experiment_name": "baseline",
+      "total_requests": 74672
+    }
+  },
+  {
+    "run_id": "baseline_1780262131",
+    "experiment_name": "baseline",
+    "efficiency_score": 0.3328006968627223,
+    "ts": 1780262131,
+    "config_summary": {
+      "experiment_name": "baseline",
+      "total_requests": 137
+    }
+  },
+  {
+    "run_id": "baseline_1780262542",
+    "experiment_name": "baseline",
+    "efficiency_score": 0.4479207996266058,
+    "ts": 1780262542,
+    "config_summary": {
+      "experiment_name": "baseline",
+      "total_requests": 1247
+    }
+  },
+  {
+    "run_id": "baseline_1780262930",
+    "experiment_name": "baseline",
+    "efficiency_score": 0.2421397355928622,
+    "ts": 1780262930,
+    "config_summary": {
+      "experiment_name": "baseline",
+      "total_requests": 1138
+    }
+  },
+  {
+    "run_id": "high_seq_capacity_1780263344",
+    "experiment_name": "high_seq_capacity",
+    "efficiency_score": 0.40723535712182574,
+    "ts": 1780263344,
+    "config_summary": {
+      "experiment_name": "high_seq_capacity",
+      "total_requests": 1170
+    }
+  },
+  {
+    "run_id": "baseline_1780263865",
+    "experiment_name": "baseline",
+    "efficiency_score": 0.3582604518174262,
+    "ts": 1780263865,
+    "config_summary": {
+      "experiment_name": "baseline",
+      "total_requests": 1059
+    }
+  },
+  {
+    "run_id": "high_seq_capacity_1780264362",
+    "experiment_name": "high_seq_capacity",
+    "efficiency_score": 0.35885934817930215,
+    "ts": 1780264362,
+    "config_summary": {
+      "experiment_name": "high_seq_capacity",
+      "total_requests": 22496
+    }
+  },
+  {
+    "run_id": "baseline_1780265019",
+    "experiment_name": "baseline",
+    "efficiency_score": 0.007617776616043686,
+    "ts": 1780265019,
+    "config_summary": {
+      "experiment_name": "baseline",
+      "total_requests": 45025
+    }
+  },
+  {
+    "run_id": "chunked_prefill_large_chunk_1780265363",
+    "experiment_name": "chunked_prefill_large_chunk",
+    "efficiency_score": 0.0396993522953511,
+    "ts": 1780265363,
+    "config_summary": {
+      "experiment_name": "chunked_prefill_large_chunk",
+      "total_requests": 27026
+    }
+  },
+  {
+    "run_id": "baseline_1780265922",
+    "experiment_name": "baseline",
+    "efficiency_score": 0.842101987186945,
+    "ts": 1780265922,
+    "config_summary": {
+      "experiment_name": "baseline",
+      "total_requests": 526
+    }
+  },
+  {
+    "run_id": "high_seq_capacity_1780266453",
+    "experiment_name": "high_seq_capacity",
+    "efficiency_score": 2.3776356976520545,
+    "ts": 1780266453,
+    "config_summary": {
+      "experiment_name": "high_seq_capacity",
+      "total_requests": 478
+    }
+  },
+  {
+    "run_id": "chunked_prefill_on_1780266956",
+    "experiment_name": "chunked_prefill_on",
+    "efficiency_score": 2.1021130523752873,
+    "ts": 1780266956,
+    "config_summary": {
+      "experiment_name": "chunked_prefill_on",
+      "total_requests": 464
+    }
+  }
+]

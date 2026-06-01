@@ -1,0 +1,77 @@
+[
+  {
+    "name": "chatbot",
+    "description": "Interactive chatbot requests with short prompts and moderate output length. Latency-sensitive; TTFT P99 SLA is 800ms.",
+    "prompt_tokens_mean": 128,
+    "prompt_tokens_stddev": 64,
+    "output_tokens_mean": 256,
+    "output_tokens_stddev": 128,
+    "request_rate": 8.0,
+    "max_concurrent": 32,
+    "sla": {
+      "ttft_p99_ms": 800,
+      "itl_p99_ms": 100,
+      "e2e_p99_ms": 10000
+    }
+  },
+  {
+    "name": "code_completion",
+    "description": "Code completion requests with medium-length prompts (code context) and short, precise outputs. Moderate latency sensitivity; developers notice TTFT above ~1s.",
+    "prompt_tokens_mean": 512,
+    "prompt_tokens_stddev": 256,
+    "output_tokens_mean": 128,
+    "output_tokens_stddev": 64,
+    "request_rate": 4.0,
+    "max_concurrent": 16,
+    "sla": {
+      "ttft_p99_ms": 1000,
+      "itl_p99_ms": 80,
+      "e2e_p99_ms": 8000
+    }
+  },
+  {
+    "name": "document_summarization",
+    "description": "Long-context summarization requests with large prompts and medium-length outputs. Throughput-oriented; TTFT SLA is relaxed but throughput (requests/min) matters.",
+    "prompt_tokens_mean": 4096,
+    "prompt_tokens_stddev": 1024,
+    "output_tokens_mean": 512,
+    "output_tokens_stddev": 128,
+    "request_rate": 1.0,
+    "max_concurrent": 8,
+    "sla": {
+      "ttft_p99_ms": 10000,
+      "itl_p99_ms": 200,
+      "e2e_p99_ms": 60000
+    }
+  },
+  {
+    "name": "creative_writing",
+    "description": "Open-ended creative generation with short-to-medium prompts but very long outputs. Tests KV cache pressure during extended decode sequences.",
+    "prompt_tokens_mean": 256,
+    "prompt_tokens_stddev": 128,
+    "output_tokens_mean": 1024,
+    "output_tokens_stddev": 512,
+    "request_rate": 2.0,
+    "max_concurrent": 16,
+    "sla": {
+      "ttft_p99_ms": 2000,
+      "itl_p99_ms": 150,
+      "e2e_p99_ms": 90000
+    }
+  },
+  {
+    "name": "batch_analytics",
+    "description": "High-concurrency burst of medium-length requests representing offline analytics or batch scoring jobs. Throughput-maximizing; no strict latency SLA but E2E must complete within a window.",
+    "prompt_tokens_mean": 1024,
+    "prompt_tokens_stddev": 512,
+    "output_tokens_mean": 256,
+    "output_tokens_stddev": 64,
+    "request_rate": 16.0,
+    "max_concurrent": 64,
+    "sla": {
+      "ttft_p99_ms": 30000,
+      "itl_p99_ms": 500,
+      "e2e_p99_ms": 120000
+    }
+  }
+]
